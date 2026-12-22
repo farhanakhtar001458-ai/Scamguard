@@ -61,16 +61,16 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 
 | # | Task | Owner role | Depends on | Status |
 |---|---|---|---|---|
-| 1 | Repository audit, branch, status doc | CTO | — | DONE (this milestone) |
-| 2 | Gradle shell, theme, navigation, onboarding/privacy/dashboard/settings screens, debug build | Android Engineer | 1 | TODO |
-| 3 | Detection engine + normalizer + FSM/window/scorer + ≥100-scenario corpus + unit tests | Detection Engineer | 1 (independent) | TODO |
-| 4 | Engine local verification run (kotlinc + JDK) | Detection/QA | 3 | TODO |
-| 5 | ASR provider abstraction + system/demo providers + capability checker | Edge AI | 2 | TODO |
-| 6 | Audio capture + microphone foreground service + permissions UX | Android Engineer | 2, 5 | TODO |
-| 7 | Full UI: gauge, explanation, reality-check, incidents, model status, emergency | UI/UX | 2, 3 | TODO |
-| 8 | Guardian consent + relay client + backend (Node) + backend tests | Backend | 3 | TODO |
-| 9 | Voluntary 15-min cool-off workflow + 1930/cybercrime.gov.in info | UI/UX | 7 | TODO |
-| 10 | QA: full unit suite, privacy audit, lint, CI workflow, cloud build → APK | QA/Security | 2–9 | TODO |
+| 1 | Repository audit, branch, status doc | CTO | — | DONE |
+| 2 | Gradle shell, theme, navigation, onboarding/privacy/dashboard/settings screens, debug build | Android Engineer | 1 | SOURCES WRITTEN — CI build pending (no local Android SDK) |
+| 3 | Detection engine + normalizer + FSM/window/scorer + ≥100-scenario corpus + unit tests | Detection Engineer | 1 (independent) | DONE |
+| 4 | Engine local verification run (kotlinc + JDK) | Detection/QA | 3 | DONE — 51/51 green (docs/evidence/local_detection_test_run.log) |
+| 5 | ASR provider abstraction + system/demo providers + capability checker | Edge AI | 2 | SOURCES WRITTEN — probe exercised at runtime; honest unavailable states coded |
+| 6 | Audio capture + microphone foreground service + permissions UX | Android Engineer | 2, 5 | SOURCES WRITTEN — CI + on-device verification pending |
+| 7 | Full UI: gauge, explanation, reality-check, incidents, model status, emergency | UI/UX | 2, 3 | SOURCES WRITTEN (12 screens, en/hi strings) |
+| 8 | Guardian consent + relay client + backend (Node) + backend tests | Backend | 3 | PARTIAL — consent flow, minimal payload (unit-tested) and relay client done; Node relay service not started |
+| 9 | Voluntary 15-min cool-off workflow + 1930/cybercrime.gov.in info | UI/UX | 7 | SOURCES WRITTEN |
+| 10 | QA: full unit suite, privacy audit, lint, CI workflow, cloud build → APK | QA/Security | 2–9 | IN PROGRESS — .github/workflows/android.yml written; first CI run pending |
 | 11 | Integration fixes, release report, final status update | CTO | 10 | TODO |
 
 ## Milestone gates (prompts/06)
@@ -82,20 +82,21 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 - Gate 5: UI, guardian and safety flows integrated.
 - Gate 6: privacy/security and release tests pass.
 
-## Implementation status
+## Implementation status (updated 2026-12-22, after detection gate + app source drop)
 
-- Native Android application: Not implemented (this milestone = Phase 0 only).
-- Kotlin / Jetpack Compose screens: Not implemented.
-- Detection engine: Not implemented.
-- Offline ASR: Not implemented.
-- Android audio integration: Not implemented.
-- Guardian backend: Not implemented.
-- APK: Not built.
-- Automated tests: Not run (toolchain smoke test only: `kotlinc` compiled and ran a hello program under JDK 17 — recorded above).
+- Native Android application: Gradle scaffold + full app source tree written (41 Kotlin files across app + detection modules; AndroidManifest with microphone FGS type; en/hi resources, 160 keys each).
+- Kotlin / Jetpack Compose screens: 12 destinations written (welcome, privacy consent, dashboard, monitoring+capabilities, risk gauge, guardian, incidents, cool-off, emergency, model status, settings, demo) plus global Reality Check overlay.
+- Detection engine: **DONE and verified locally** — `tools/local_test/run_detection_tests.sh` → 51 passed, 0 failed; corpus gates met (rows=113, F1=0.982, FPR=0.000, RED fp=0/fn=0). Evidence: docs/evidence/local_detection_test_run.log.
+- Offline ASR: system `SpeechRecognizer` provider implemented with honest states (on-device preference on API 33+, NETWORK_REQUIRED/UNAVAILABLE fallbacks). Bundled offline model: **NOT in this build — exact blocker recorded in ModelStatus screen and docs/ANDROID_CAPABILITIES.md** (model artifacts unreachable from the build environment; SpeechProvider abstraction is the integration point).
+- Android audio integration: `AudioCapture` (AudioRecord 16 kHz mono PCM, memory-only buffers, explicit release) + microphone foreground service with visible stop action, permission-revocation handling, and a 2-second on-device mic self-test in the UI. Real-call capture of other apps remains impossible on Android — stated in UI copy.
+- Guardian: consent flow + revocable consent with timestamp; `GuardianPayload` minimal JSON (6 allowed keys, no audio/transcripts — unit-tested); `RelayClient` https-only policy (unit-tested). Node relay backend: not started.
+- Demo mode: scripted + free-text scenarios run through the real engine with a SIMULATED banner (TESTING_AND_DEMO.md acceptance).
+- Automated tests: detection 51/51 local (verified command above); app unit tests written (GuardianPayloadTest, CoolOffFormatTest, RelayClientPolicyTest) — awaiting CI execution; Compose/lint/assembleDebug await CI (no local Android SDK).
+- APK: not built yet — .github/workflows/android.yml runs `gradlew :detection:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`, verifies classes.dex/resources.arsc/AndroidManifest.xml in the APK, and archives sha256.
 
 ## Next action
 
-Phase 1: initialize the Gradle project (task 2), then proceed through tasks 3–11 in dependency order, updating this file at every gate with verified command results.
+Run/repair the CI workflow until `assembleDebug` is green, archive the debug APK + checksum, then proceed with the Node guardian relay service (task 8) and the release/privacy audit (tasks 10–11), updating this file at every gate with verified command results.
 
 ## Important
 

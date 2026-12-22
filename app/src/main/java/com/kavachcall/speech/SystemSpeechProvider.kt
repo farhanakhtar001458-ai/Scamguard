@@ -13,9 +13,10 @@ import com.kavachcall.domain.model.AsrStatus
  * Assisted-mode provider backed by the platform [SpeechRecognizer].
  *
  * Honesty rules (docs/ANDROID_CAPABILITIES.md):
- *  - On API 33+ we request on-device recognition; whether it is actually used is
- *    reported through [AsrStatus.ON_DEVICE_AVAILABLE] vs [AsrStatus.NETWORK_REQUIRED].
- *  - On older/OEM builds recognition may require network — surfaced, never hidden.
+ *  - On API 33+ we request on-device recognition (EXTRA_PREFER_ON_DEVICE); whether
+ *    the platform honours it is device/OEM dependent. Persistent network
+ *    requirements are surfaced through [AsrStatus.NETWORK_REQUIRED], never hidden.
+ *  - Recognition is unavailable → [AsrStatus.UNAVAILABLE] with an explicit reason.
  *  - No audio leaves this class; results are text only.
  *
  * Must be created, started and released on a thread with a Looper (main thread).
@@ -186,14 +187,9 @@ class SystemSpeechProvider(private val context: Context) : SpeechProvider {
         }
 
         override fun onEvent(eventType: Int, params: Bundle?) = Unit
-
-        override fun onVolumeChanged(volume: Int, params: Bundle?) = Unit
-
-        override fun onOnDeviceRecognitionResults(results: Bundle?) {
-            setStatus(AsrStatus.ON_DEVICE_AVAILABLE, "On-device model produced this result")
-            deliver(results, final = true)
-            restartListening(250)
-        }
+        // Note: RecognitionListener has exactly nine callbacks on API 26–35.
+        // On-device results (API 33+) arrive through the same onResults/onPartialResults
+        // callbacks; there is no separate on-device listener method to override.
     }
 
     companion object {

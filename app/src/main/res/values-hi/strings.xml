@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">कवचकॉल</string>
+    <string name="tagline">आपकी प्राइवेसी-पहले वाली बातचीत सुरक्षा कवच</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_next">अगला</string>
+</resources>

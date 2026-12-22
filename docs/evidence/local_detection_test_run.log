@@ -1,0 +1,66 @@
+== [1/4] compile JUnit stub (local mirror) ==
+== [2/4] compile detection engine ==
+== [3/4] compile detection tests + runner ==
+== [4/4] run tests (corpus on classpath) ==
+PASS  NormalizerTest.ascii keywords respect word boundaries
+PASS  NormalizerTest.devanagari nukta variants normalize to base letters
+PASS  NormalizerTest.devanagari words and matras are preserved
+PASS  NormalizerTest.edit distance detects single asr errors
+PASS  NormalizerTest.empty and whitespace only inputs normalize to empty
+PASS  NormalizerTest.lowercasing is locale-independent
+PASS  NormalizerTest.punctuation and symbols are stripped but digits kept
+PASS  NormalizerTest.zero width characters are removed
+PASS  MatchingTest.asr misspelling of single token keyword still matches via fuzzy matching
+PASS  MatchingTest.authority pattern matches hindi arrest threat
+PASS  MatchingTest.collocation requires companion concept ? police alone is not evidence
+PASS  MatchingTest.financial pattern matches english transfer request
+PASS  MatchingTest.hinglish transliteration of arrest threat matches
+PASS  MatchingTest.isolation pattern matches hinglish secrecy demand
+PASS  MatchingTest.stage classification is precise ? financial only utterance matches only financial stage
+PASS  ScoringGateTest.custom amber threshold is respected
+PASS  ScoringGateTest.lone keyword never produces red
+PASS  ScoringGateTest.red additionally requires score at least 80 even with three stages
+PASS  ScoringGateTest.score is bounded between zero and one hundred
+PASS  ScoringGateTest.single stage can never produce red ? gate caps to amber
+PASS  ScoringGateTest.three stages strong produce red
+PASS  ScoringGateTest.two stages can never produce red ? gate caps to orange with skewed weights
+PASS  ScoringGateTest.two stages with default weights reach orange but never red
+PASS  ScoringGateTest.zero stages always produce low
+PASS  WindowDuplicateTest.activeEvidence reflects window contents
+PASS  WindowDuplicateTest.custom window size is respected
+PASS  WindowDuplicateTest.different phrases of same stage accumulate
+PASS  WindowDuplicateTest.duplicate phrase within suppression window does not inflate score
+PASS  WindowDuplicateTest.evidence expires outside the 90 second window
+PASS  WindowDuplicateTest.out of order timestamps are stable ? old events expire against evaluation time
+PASS  WindowDuplicateTest.reset clears all evidence
+PASS  WindowDuplicateTest.same phrase after suppression window counts as new emphasis
+PASS  BenignContextTest.benign suppression does not leak across utterances
+PASS  BenignContextTest.coercive text without benign markers is not suppressed
+PASS  BenignContextTest.educational discussion of scam script is suppressed
+PASS  BenignContextTest.english news report is suppressed
+PASS  BenignContextTest.hindi news report mentioning police cbi and money is suppressed
+PASS  BenignContextTest.legitimate banking support discussion stays low
+PASS  BenignContextTest.legitimate parcel discussion stays low
+PASS  EdgeCaseTest.empty input yields low with no crash
+PASS  EdgeCaseTest.garbage asr output with scattered letters yields low
+PASS  EdgeCaseTest.mixed scam text with emoji still scores within bounds
+PASS  EdgeCaseTest.negative evaluation time does not crash
+PASS  EdgeCaseTest.pure punctuation and emoji input yields low
+PASS  EdgeCaseTest.reasons never embed the full raw utterance
+PASS  EdgeCaseTest.repeated evaluation is stable
+PASS  EdgeCaseTest.very long input stays bounded and fast
+PASS  EdgeCaseTest.whitespace only input yields low
+PASS  CorpusMetricsTest.corpus has at least 100 labelled scenarios across required categories
+PASS  CorpusMetricsTest.runRow helper is deterministic
+=== SYNTHETIC CORPUS METRICS (not real-world accuracy) ===
+rows=113 positives=28 negatives=85
+disruptive(Orange+): precision=1.000 recall=0.964 f1=0.982
+false_positive_rate=0.000 false_negative_rate=0.036
+exact_tier_accuracy=0.991
+red: tp=10 fn=0 fp=0 (single keyword must never produce red: fp check)
+--- tier failures ---
+x005 [asr_errors] expected=ORANGE actual=AMBER score=53
+x005 [asr_errors] tier expected=ORANGE actual=AMBER score=53 stages=[ISOLATION_URGENCY, FINANCIAL_EXTRACTION]
+PASS  CorpusMetricsTest.synthetic corpus metrics meet the MVP gate
+
+=== LOCAL DETECTION TEST RUN: 51 passed, 0 failed ===

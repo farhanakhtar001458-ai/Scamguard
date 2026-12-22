@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KavachCall</string>
+    <string name="tagline">Your privacy-first conversation safety shield</string>
+    <string name="action_get_started">Get started</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_next">Next</string>
+</resources>

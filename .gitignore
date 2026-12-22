@@ -26,3 +26,6 @@ npm-debug.log*
 # Build artifacts (APKs are produced by CI and downloaded, never committed)
 *.apk
 *.aab
+
+# Local test harness build outputs
+tools/local_test/out/

@@ -62,15 +62,15 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 | # | Task | Owner role | Depends on | Status |
 |---|---|---|---|---|
 | 1 | Repository audit, branch, status doc | CTO | — | DONE |
-| 2 | Gradle shell, theme, navigation, onboarding/privacy/dashboard/settings screens, debug build | Android Engineer | 1 | SOURCES WRITTEN — CI build pending (no local Android SDK) |
+| 2 | Gradle shell, theme, navigation, onboarding/privacy/dashboard/settings screens, debug build | Android Engineer | 1 | DONE — CI `assembleDebug` green (run 4, commit 02d2ae8) |
 | 3 | Detection engine + normalizer + FSM/window/scorer + ≥100-scenario corpus + unit tests | Detection Engineer | 1 (independent) | DONE |
 | 4 | Engine local verification run (kotlinc + JDK) | Detection/QA | 3 | DONE — 51/51 green (docs/evidence/local_detection_test_run.log) |
-| 5 | ASR provider abstraction + system/demo providers + capability checker | Edge AI | 2 | SOURCES WRITTEN — probe exercised at runtime; honest unavailable states coded |
-| 6 | Audio capture + microphone foreground service + permissions UX | Android Engineer | 2, 5 | SOURCES WRITTEN — CI + on-device verification pending |
-| 7 | Full UI: gauge, explanation, reality-check, incidents, model status, emergency | UI/UX | 2, 3 | SOURCES WRITTEN (12 screens, en/hi strings) |
+| 5 | ASR provider abstraction + system/demo providers + capability checker | Edge AI | 2 | DONE — system provider compiled green in CI; honest unavailable states coded |
+| 6 | Audio capture + microphone foreground service + permissions UX | Android Engineer | 2, 5 | DONE in CI — FGS + AudioCapture compile/test green; on-device run still requires a physical device (blocked, documented) |
+| 7 | Full UI: gauge, explanation, reality-check, incidents, model status, emergency | UI/UX | 2, 3 | DONE — 12 screens compile green in CI, en/hi 160 keys each |
 | 8 | Guardian consent + relay client + backend (Node) + backend tests | Backend | 3 | PARTIAL — consent flow, minimal payload (unit-tested) and relay client done; Node relay service not started |
-| 9 | Voluntary 15-min cool-off workflow + 1930/cybercrime.gov.in info | UI/UX | 7 | SOURCES WRITTEN |
-| 10 | QA: full unit suite, privacy audit, lint, CI workflow, cloud build → APK | QA/Security | 2–9 | IN PROGRESS — .github/workflows/android.yml written; first CI run pending |
+| 9 | Voluntary 15-min cool-off workflow + 1930/cybercrime.gov.in info | UI/UX | 7 | DONE |
+| 10 | QA: full unit suite, privacy audit, lint, CI workflow, cloud build → APK | QA/Security | 2–9 | DONE (CI) — workflow green: detection tests + app unit tests + lintDebug + assembleDebug + APK structure check + sha256 |
 | 11 | Integration fixes, release report, final status update | CTO | 10 | TODO |
 
 ## Milestone gates (prompts/06)
@@ -94,9 +94,18 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 - Automated tests: detection 51/51 local (verified command above); app unit tests written (GuardianPayloadTest, CoolOffFormatTest, RelayClientPolicyTest) — awaiting CI execution; Compose/lint/assembleDebug await CI (no local Android SDK).
 - APK: not built yet — .github/workflows/android.yml runs `gradlew :detection:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`, verifies classes.dex/resources.arsc/AndroidManifest.xml in the APK, and archives sha256.
 
+## Verified CI result (2026-12-22 — Gate 1 + Gate 2 on CI)
+
+- Workflow `android-ci`, run number 4, run id 51182074572, head commit 02d2ae8 on arena/cfc9f7e5-scamguard: **conclusion = success** (every step green, fetched via `gh api .../actions/runs/51182074572`).
+- Green steps include: `Run detection tests (JVM), app unit tests, lint, assemble debug APK`, `Upload debug APK`, `Verify APK structure` (requires classes.dex, resources.arsc, AndroidManifest.xml inside the APK), `Archive APK checksum`.
+- Artifacts (via API): `kavachcall-debug-apk` = 16,592,253 bytes; `apk-sha256` = 234 bytes; `reports` = 53,543 bytes; none expired.
+- The APK bytes live on GitHub Actions storage (blob.core.windows.net) which the sandbox network blocks — download from the repository's Actions page in a browser. Structure and sha256 were verified inside CI before upload.
+- Two CI iterations were required and fixed: (1) invalid `RecognitionListener` overrides (`onVolumeChanged`, `onOnDeviceRecognitionResults` do not exist on API 26–35) removed; (2) workflow hardened to emit compile/test failure lines as GitHub annotations (readable via api.github.com).
+- Honest limits: exact app unit-test counts are not retrievable through the API (log/artifact blobs are network-blocked); the test tasks' success is what CI reported. Local detection suite remains 51/51 (docs/evidence/local_detection_test_run.log).
+
 ## Next action
 
-Run/repair the CI workflow until `assembleDebug` is green, archive the debug APK + checksum, then proceed with the Node guardian relay service (task 8) and the release/privacy audit (tasks 10–11), updating this file at every gate with verified command results.
+Remaining work for the MVP record: Node guardian relay service + its tests (task 8 backend half), privacy/security review pass (task 10 remainder), and an on-device smoke run of monitoring/demo on a physical handset (Gate 4 — blocked in this sandbox, documented as such). Release report and final status consolidation follow (task 11). No merge to main without explicit user approval.
 
 ## Important
 

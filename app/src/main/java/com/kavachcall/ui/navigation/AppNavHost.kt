@@ -7,7 +7,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.kavachcall.KavachCallApplication
 import com.kavachcall.ui.screens.DashboardScreen
-import com.kavachcall.ui.screens.DemoScreen
 import com.kavachcall.ui.screens.EmergencyScreen
 import com.kavachcall.ui.screens.GuardianSetupScreen
 import com.kavachcall.ui.screens.IncidentHistoryScreen
@@ -69,9 +68,6 @@ fun AppNavHost() {
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(onBack = { navController.popBackStack() })
-        }
-        composable(Routes.DEMO) {
-            DemoScreen(onBack = { navController.popBackStack() })
         }
     }
 }

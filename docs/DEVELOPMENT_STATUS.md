@@ -128,6 +128,12 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 - Android wiring: Guardian screen gained a user-entered **Relay API key** field (never embedded in the APK); `RelayClient` now authenticates with it; `GuardianRepository` reports `NOT_CONFIGURED` when key/url/token missing.
 - CI: added `guardian-relay` job (`npm ci && npm test`) alongside the Android job.
 
+### Gate D — instrumentation tests + device QA checklist (done, execution blocked honestly)
+- New `app/src/androidTest/.../AppAndAudioInstrumentedTest.kt` (4 tests): app launch shows real string resources; consent defaults OFF on device (SharedPreferences read-back); audio capture without permission reports error and does not run; capture start/stop releases the microphone (requires `adb shell pm grant`).
+- `app/build.gradle.kts`: added `ui-test-junit4` + `ui-test-manifest` (BOM-managed).
+- CI now also compiles instrumented tests (`:app:assembleDebugAndroidTest`) so they cannot rot.
+- `docs/DEVICE_QA_CHECKLIST.md`: 15-step manual matrix with exact `adb` commands; results row honestly records **"Not yet run — device unavailable in build environment"**. Physical-device tests are NOT claimed as passed.
+
 ## Next action
 
 Gate D: Android instrumentation tests + device QA checklist → Gate E: performance benchmarks (real measurements only) → Gate F: formal security audit + final release report. Update this file at every gate.

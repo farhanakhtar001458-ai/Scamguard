@@ -27,7 +27,7 @@ jobs:
         run: |
           set +e
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :detection:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace :detection:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tee build.log
           EXIT=$?
           if [ "$EXIT" -ne 0 ]; then
             {

@@ -6,7 +6,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.ext.junit.rules.GrantPermissionRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kavachcall.core.prefs.UserPreferences
 import com.kavachcall.service.audio.AudioCapture

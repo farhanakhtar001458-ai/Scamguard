@@ -12,5 +12,4 @@ object Routes {
     const val EMERGENCY = "emergency"
     const val MODEL_STATUS = "modelstatus"
     const val SETTINGS = "settings"
-    const val DEMO = "demo"
 }

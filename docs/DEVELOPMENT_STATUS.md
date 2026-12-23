@@ -134,9 +134,19 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 - CI now also compiles instrumented tests (`:app:assembleDebugAndroidTest`) so they cannot rot.
 - `docs/DEVICE_QA_CHECKLIST.md`: 15-step manual matrix with exact `adb` commands; results row honestly records **"Not yet run — device unavailable in build environment"**. Physical-device tests are NOT claimed as passed.
 
+### Gate E — performance benchmarks (done; device part blocked honestly)
+- `tools/perf/EngineBenchmark.kt` — real JVM measurement, 20 000 samples: **mean 0.243 ms, p50 0.212 ms, p95 0.415 ms, p99 0.537 ms** (`docs/evidence/perf_engine_latency.txt`).
+- Relay latency against a live local server — 300 accepted samples: **mean 1.509 ms, p50 1.112 ms, p95 2.507 ms, p99 5.179 ms**; a default-config run also showed 290× HTTP 429, proving the rate limiter (`docs/evidence/perf_relay_latency.txt`).
+- `docs/PERFORMANCE_BENCHMARKS.md`: device metrics (ASR latency, startup, RAM, CPU, battery) explicitly **NOT MEASURED** — no device — with exact `adb` commands and an empty results table. No invented numbers.
+
+### Gate F — formal security audit + release report (done)
+- `docs/SECURITY_AUDIT.md`: 17 confirmed findings (single network client, https-only relay, six-field payload, no hardcoded secrets, backup off, exported surface minimal, minimal permissions, content-free logs, revocable consent, deletion paths, backend auth/rate-limit/idempotency, zeroed audio buffers, no silent network fallback, transcript retention OFF), 4 labelled assumptions, 7 open device-level checks (D1–D7).
+- `docs/FINAL_RELEASE_REPORT.md` written with classification **INTERNAL TEST BUILD** (device + D1–D6 gates open → not production-ready).
+- CI at this gate: run **51244463457** (commit `a57bcb5`) → **success** — detection tests, app unit tests (incl. 16 ASR-privacy tests), lint, `assembleDebug`, `assembleDebugAndroidTest` (instrumented tests compile), APK structure+sha256, guardian-relay 10-test job.
+
 ## Next action
 
-Gate D: Android instrumentation tests + device QA checklist → Gate E: performance benchmarks (real measurements only) → Gate F: formal security audit + final release report. Update this file at every gate.
+Phase 2 gates A–F are complete. Outstanding product work: execute `docs/DEVICE_QA_CHECKLIST.md` on a physical device (gates D1–D6), provision notification-provider credentials for real guardian delivery, then re-classify the release. No merge to main without user approval.
 
 ## Important
 

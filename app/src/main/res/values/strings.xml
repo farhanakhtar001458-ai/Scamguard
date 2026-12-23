@@ -5,7 +5,6 @@
     <string name="welcome_bullets">• Three-stage call risk check — Authority/Fear, Isolation/Urgency, Financial Extraction\n• Your audio stays on this device; nothing is uploaded\n• Optional alerts only to a guardian you choose, with your consent\n• Works for Hindi, English and Hinglish conversations</string>
 
     <!-- Navigation -->
-    <string name="nav_demo">Demo mode (simulated)</string>
     <string name="nav_guardian">Guardian</string>
     <string name="nav_incidents">Incident history</string>
     <string name="nav_cooloff">Calm down (15 min)</string>
@@ -157,7 +156,6 @@
     <string name="model_status_intro_en">Honest capability report: what works, what does not, and why.</string>
     <string name="model_status_intro_hi">ईमानदार क्षमता रिपोर्ट: क्या काम करता है, क्या नहीं, और क्यों।</string>
     <string name="model_status_providers">Providers</string>
-    <string name="provider_demo">Demo engine (text input)</string>
     <string name="provider_system_asr">System speech recognition</string>
     <string name="provider_raw_model">Bundled offline model</string>
     <string name="provider_detection_engine">Risk detection engine</string>
@@ -183,14 +181,4 @@
     <string name="settings_about_body">KavachCall MVP — heuristic, non-punitive warning-language detection for Hindi, English and Hinglish. Not a banking-security product.</string>
 
     <!-- Demo -->
-    <string name="demo_title">Demo mode</string>
-    <string name="demo_banner">SIMULATED DEMO — no phone call is being analysed. Results come from the real engine processing demo text.</string>
-    <string name="demo_scenarios_title">Scripted scenarios</string>
-    <string name="demo_playing">Playing: %1$s …</string>
-    <string name="demo_free_text_title">Your own text</string>
-    <string name="demo_free_text_hint">Paste or type any Hindi, English or Hinglish message — the real engine scores it.</string>
-    <string name="demo_free_text_label">Message text</string>
-    <string name="demo_analyze">Analyse with real engine</string>
-    <string name="demo_result_title">Engine result</string>
-    <string name="demo_reset">Reset engine state</string>
 </resources>

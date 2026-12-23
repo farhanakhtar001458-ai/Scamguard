@@ -21,7 +21,7 @@ import com.kavachcall.ui.components.SectionCard
 
 /**
  * Honest model & capability status (MASTER_PROMPT §7 acceptance):
- * distinguishes demo mode from live providers and documents the exact
+ * reports live providers and documents the exact
  * blocker for the bundled offline model.
  */
 @Composable
@@ -40,10 +40,6 @@ fun ModelStatusScreen(onBack: () -> Unit) {
             )
 
             SectionCard(title = stringResource(R.string.model_status_providers)) {
-                KeyValueRow(
-                    stringResource(R.string.provider_demo),
-                    stringResource(R.string.provider_ready),
-                )
                 KeyValueRow(
                     stringResource(R.string.provider_system_asr),
                     if (systemProbe.available) {

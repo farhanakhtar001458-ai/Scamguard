@@ -85,7 +85,6 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
 
             SectionCard(title = stringResource(R.string.dashboard_more)) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    CalmSecondaryButton(stringResource(R.string.nav_demo), { onNavigate(Routes.DEMO) })
                     CalmSecondaryButton(stringResource(R.string.nav_guardian), { onNavigate(Routes.GUARDIAN) })
                     CalmSecondaryButton(stringResource(R.string.nav_incidents), { onNavigate(Routes.INCIDENTS) })
                     CalmSecondaryButton(stringResource(R.string.nav_cooloff), { onNavigate(Routes.COOL_OFF) })

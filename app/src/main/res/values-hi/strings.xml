@@ -61,6 +61,9 @@
     <string name="monitoring_assisted_title">सहायक मॉनिटरिंग का क्या मतलब है</string>
     <string name="monitoring_assisted_en">System speech engine से पहचाना टेक्स्ट डिवाइस के जोखिम इंजन से जाँचा जाता है। पहचाना टेक्स्ट अपलोड नहीं होता।</string>
     <string name="monitoring_assisted_hi">सिस्टम स्पीच इंजन से पहचाना गया टेक्स्ट डिवाइस के जोखिम इंजन द्वारा जाँचा जाता है। पहचाना गया टेक्स्ट अपलोड नहीं होता।</string>
+    <string name="asr_network_title">नेटवर्क पहचान (ऑफ़लाइन मोड)</string>
+    <string name="asr_network_label">नेटवर्क-आधारित स्पीच पहचान की अनुमति दें</string>
+    <string name="asr_network_detail">बंद = सख्त ऑफ़लाइन: "नेटवर्क चाहिए" स्थिति के साथ रुक जाता है, चुपचाप नेटवर्क उपयोग नहीं करता। चालू = प्लेटफ़ॉर्म पहचानकर्ता ऑडियो भेज सकता है (उसका व्यवहार, हमारा नहीं)।</string>
     <string name="monitoring_notification_note">एंड्रॉइड सेटिंग्स में नोटिफ़िकेशन ब्लॉक हो सकते हैं; ऐप की चेतावनियाँ फिर भी दिखती हैं।</string>
     <string name="notif_channel_monitoring">मॉनिटरिंग स्थिति</string>
     <string name="notif_channel_alerts">जोखिम अलर्ट</string>

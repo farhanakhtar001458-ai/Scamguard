@@ -43,6 +43,8 @@ data class GuardianConfig(
     /** Consent token issued when the user verifies guardian contact. */
     val consentToken: String = "",
     val consentGrantedAtMs: Long = 0L,
+    /** User-entered relay API key — never embedded in source or the APK build. */
+    val relayApiKey: String = "",
 )
 
 /** Delivery status of the (optional) minimal guardian alert metadata. */

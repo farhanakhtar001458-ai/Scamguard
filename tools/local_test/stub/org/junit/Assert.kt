@@ -43,4 +43,10 @@ object Assert {
     }
 
     @JvmStatic fun fail(message: String): Nothing = throw AssertionError(message)
+
+    @JvmStatic fun assertArrayEquals(expected: ByteArray, actual: ByteArray) {
+        if (!expected.contentEquals(actual)) {
+            throw AssertionError("arrays differ: expected=${expected.toList()} actual=${actual.toList()}")
+        }
+    }
 }

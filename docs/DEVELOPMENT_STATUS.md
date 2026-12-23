@@ -103,9 +103,26 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 - Two CI iterations were required and fixed: (1) invalid `RecognitionListener` overrides (`onVolumeChanged`, `onOnDeviceRecognitionResults` do not exist on API 26–35) removed; (2) workflow hardened to emit compile/test failure lines as GitHub annotations (readable via api.github.com).
 - Honest limits: exact app unit-test counts are not retrievable through the API (log/artifact blobs are network-blocked); the test tasks' success is what CI reported. Local detection suite remains 51/51 (docs/evidence/local_detection_test_run.log).
 
+## Phase 2 execution (2026-12-22) — Gates A & B
+
+### Gate A — repository audit and baseline
+- Local branch had been reset to the branch base between sessions; restored to the already-published tip `4830ca5` via `git reset --hard origin/arena/cfc9f7e5-scamguard` (no force-push, no history rewrite — the published history is unchanged).
+- Wiped git-ignored toolchain rebuilt: `kotlin-compiler@2.0.21` (npm) + `jdk4py-17.0.9.2` manylinux wheel (PyPI), exec bits restored.
+- Baseline: `tools/local_test/run_detection_tests.sh` → **51 passed, 0 failed** (before and after Gate B changes).
+- Audit findings carried into Gate B+: silent network fallback in `SystemSpeechProvider`, no ASR privacy doc, no guardian backend, no instrumentation tests, no performance/security/release docs.
+
+### Gate B — ASR privacy verification (done)
+- New `RecognizerPolicy` (pure Kotlin): network-class errors **halt** with `NETWORK_REQUIRED` unless the user opts in (`allowNetworkRecognition`, default OFF) — no silent network fallback; permission revocation and shutdown make all later callbacks `Ignore`; bounded transient retries; `EXTRA_PREFER_ON_DEVICE` only in strict-offline mode.
+- `SystemSpeechProvider` rewritten around the policy (delayed restarts re-check `running`; `onBufferReceived` zeroes platform buffers).
+- New `AudioBufferPool` integrated into `AudioCapture`: zero-on-release, zero-on-reuse, `purge()` on shutdown.
+- New user consent: Monitoring screen toggle "Network recognition (offline mode)" (bilingual, default OFF).
+- New tests: `RecognizerPolicyTest` (11) + `AudioBufferPoolTest` (5) → **16 passed, 0 failed** local run; detection suite unaffected (**51/51**).
+- Test defects found and fixed during the gate: `onInitFailure` after shutdown now `Ignore`s; purge-test held frames correctly.
+- Deliverable: `docs/ASR_PRIVACY_VERIFICATION.md` (verified / unverified-on-device / unsupported).
+
 ## Next action
 
-Remaining work for the MVP record: Node guardian relay service + its tests (task 8 backend half), privacy/security review pass (task 10 remainder), and an on-device smoke run of monitoring/demo on a physical handset (Gate 4 — blocked in this sandbox, documented as such). Release report and final status consolidation follow (task 11). No merge to main without explicit user approval.
+Gate C: guardian relay backend (Node + Express, HTTPS-only contract, auth, rate limiting, idempotency, tests) → Gate D: instrumentation tests + device QA checklist → Gate E: performance benchmarks → Gate F: security audit + final release report. Update this file at every gate.
 
 ## Important
 

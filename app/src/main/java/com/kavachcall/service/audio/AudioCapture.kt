@@ -67,23 +67,29 @@ class AudioCapture(
         val localScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         scope = localScope
         localScope.launch {
+            val pool = AudioBufferPool(bufferSize)
             try {
                 mic.startRecording()
-                val buffer = ByteArray(bufferSize)
                 while (running.get()) {
+                    val buffer = pool.acquire()
                     val read = mic.read(buffer, 0, buffer.size)
                     if (read > 0) {
-                        // Deliver then explicitly clear: raw frames live in memory only.
+                        // Deliver a copy, then release: the pool zeroes the frame
+                        // immediately so raw audio never outlives its delivery.
                         onChunk(buffer.copyOf(read), read)
-                        buffer.fill(0)
-                    } else if (read < 0) {
-                        onError("AudioRecord read error $read")
-                        break
+                        pool.release(buffer)
+                    } else {
+                        pool.release(buffer)
+                        if (read < 0) {
+                            onError("AudioRecord read error $read")
+                            break
+                        }
                     }
                 }
             } catch (e: Exception) {
                 onError("Capture failed: ${e.javaClass.simpleName}")
             } finally {
+                pool.purge()
                 try {
                     mic.stop()
                 } catch (_: Exception) {

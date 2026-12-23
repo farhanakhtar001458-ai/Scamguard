@@ -66,6 +66,9 @@
     <string name="monitoring_assisted_title">What assisted monitoring means</string>
     <string name="monitoring_assisted_en">Text recognised by the system speech engine is checked by the on-device risk engine. Recognised text is not uploaded.</string>
     <string name="monitoring_assisted_hi">सिस्टम स्पीच इंजन से पहचाना गया टेक्स्ट डिवाइस के जोखिम इंजन द्वारा जाँचा जाता है। पहचाना गया टेक्स्ट अपलोड नहीं होता।</string>
+    <string name="asr_network_title">Network recognition (offline mode)</string>
+    <string name="asr_network_label">Allow network-based speech recognition</string>
+    <string name="asr_network_detail">OFF = strict offline: recognition stops with a Network required status instead of silently using the network. ON = the platform recognizer may send audio for transcription (its behaviour, not ours).</string>
     <string name="monitoring_notification_note">Notifications can be blocked in Android settings; in-app warnings still appear.</string>
     <string name="notif_channel_monitoring">Monitoring status</string>
     <string name="notif_channel_alerts">Risk alerts</string>

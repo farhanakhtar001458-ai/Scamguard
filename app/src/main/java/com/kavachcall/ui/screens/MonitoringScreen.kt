@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -55,6 +57,7 @@ fun MonitoringScreen(onBack: () -> Unit) {
 
     var capability by remember { mutableStateOf(CapabilityChecker.check(context, false)) }
     var micSelfTest by remember { mutableStateOf<String?>(null) }
+    var networkAllowed by remember { mutableStateOf(app.preferences.allowNetworkRecognition) }
     val scope = rememberCoroutineScope()
 
     fun refresh() {
@@ -116,6 +119,32 @@ fun MonitoringScreen(onBack: () -> Unit) {
                     english = stringResource(R.string.monitoring_assisted_en),
                     hindi = stringResource(R.string.monitoring_assisted_hi),
                 )
+            }
+
+            SectionCard(title = stringResource(R.string.asr_network_title)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.asr_network_label),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            stringResource(R.string.asr_network_detail),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = networkAllowed,
+                        onCheckedChange = {
+                            networkAllowed = it
+                            app.preferences.allowNetworkRecognition = it
+                        },
+                    )
+                }
             }
 
             if (statusMessage != null) {

@@ -97,7 +97,7 @@ class MonitoringService : Service() {
         store.setMonitoring(MonitoringState.ACTIVE, "Monitoring started — microphone indicator is on")
         store.clearStatus()
 
-        val p = SystemSpeechProvider(this)
+        val p = SystemSpeechProvider(this) { app.preferences.allowNetworkRecognition }
         provider = p
         val status = p.initialize()
         if (status == AsrStatus.UNAVAILABLE) {

@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+
+# Local-only toolchains installed in this sandbox (see docs/DEVELOPMENT_STATUS.md)
+tools/kotlinc/
+tools/jdk/
+tools/jars/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Build artifacts (APKs are produced by CI and downloaded, never committed)
+*.apk
+*.aab
+
+# Local test harness build outputs
+tools/local_test/out/

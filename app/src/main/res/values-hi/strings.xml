@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">कवच कॉल</string>
+    <string name="tagline">जबरदस्ती वाली फोन कॉल से शांति से सुरक्षा</string>
+    <string name="welcome_bullets">• तीन-चरण कॉल जोखिम जाँच — अधिकार/डर, अलगाव/जल्दबाज़ी, वित्तीय निकासी\n• आपकी ऑडियो इसी डिवाइस पर रहती है; कुछ अपलोड नहीं होता\n• केवल आपकी सहमति से, आपके चुने गार्जियन को वैकल्पिक अलर्ट\n• हिंदी, अंग्रेज़ी और हिंग्लिश बातचीत में काम करता है</string>
+
+    <string name="nav_demo">डेमो मोड (नकली)</string>
+    <string name="nav_guardian">गार्जियन</string>
+    <string name="nav_incidents">घटना इतिहास</string>
+    <string name="nav_cooloff">शांत हों (15 मिनट)</string>
+    <string name="nav_emergency">आपातकालीन मदद</string>
+    <string name="nav_model_status">मॉडल स्थिति</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="action_back">वापस</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="action_start_monitoring">मॉनिटरिंग शुरू करें</string>
+    <string name="action_stop_monitoring">मॉनिटरिंग रोकें</string>
+    <string name="action_i_understand">मैं समझता/समझती हूँ</string>
+    <string name="action_continue_listening">सुनना जारी रखें</string>
+    <string name="action_delete">हटाएँ</string>
+
+    <string name="privacy_title">पहले गोपनीयता</string>
+    <string name="privacy_intro_en">कवच कॉल जबरदस्ती भाषा के पैटर्न जाँचता है। यह तय नहीं करता कि कौन अपराधी है।</string>
+    <string name="privacy_intro_hi">कवच कॉल जबरदस्ती भाषा के पैटर्न जाँचता है। यह तय नहीं करता कि कौन अपराधी है।</string>
+    <string name="privacy_what_title">क्या संसाधित होता है</string>
+    <string name="privacy_what_body">माइक्रोफ़ोन की आवाज़ जहाँ संभव हो इसी डिवाइस पर टेक्स्ट में बदली जाती है, तीन जोखिम चरणों से जाँची जाती है, और आपको एक ह्यूरिस्टिक जोखिम स्कोर के रूप में दिखाई जाती है। ऐप ऑडियो कभी अपलोड नहीं करता।</string>
+    <string name="privacy_never_title">कभी नहीं होता</string>
+    <string name="privacy_never_body">कोई कच्ची ऑडियो अपलोड नहीं। कोई पूरा ट्रांसक्रिप्ट साझा नहीं। कोई बैंकिंग या SMS नियंत्रण नहीं। खाता लॉक या लेनदेन रोकने का कोई दावा नहीं।</string>
+    <string name="privacy_consents_title">आपकी सहमतियाँ (सेटिंग्स में कभी भी बदलें)</string>
+    <string name="consent_mic_label">सहायक मॉनिटरिंग के लिए मेरा माइक्रोफ़ोन उपयोग करें</string>
+    <string name="consent_mic_detail">केवल मॉनिटरिंग चालू रहने तक। आप कभी भी रोक सकते हैं।</string>
+    <string name="consent_history_label">इस डिवाइस पर स्थानीय घटना इतिहास रखें</string>
+    <string name="consent_history_detail">केवल स्कोर, टियर और मिले चरण। कोई ऑडियो, कोई पूरा टेक्स्ट नहीं।</string>
+    <string name="consent_transcript_label">अलर्ट के बाद छोटे टेक्स्ट अंश रखें</string>
+    <string name="consent_transcript_detail">डिफ़ॉल्ट रूप से बंद। अंश केवल इसी डिवाइस पर।</string>
+    <string name="privacy_mic_required_note">जारी रखने के लिए माइक्रोफ़ोन उपयोग की स्वीकृति दें।</string>
+
+    <string name="dashboard_title">डैशबोर्ड</string>
+    <string name="dashboard_hello">नमस्ते — आप स्थानीय रूप से सुरक्षित हैं</string>
+    <string name="dashboard_current_status">वर्तमान स्थिति</string>
+    <string name="dashboard_score_hint">जोखिम स्कोर ह्यूरिस्टिक (0–100) है — किसी के अपराधी होने की संभावना नहीं।</string>
+    <string name="dashboard_open_monitoring">मॉनिटरिंग और क्षमताएँ</string>
+    <string name="dashboard_open_risk">लाइव जोखिम गेज</string>
+    <string name="dashboard_more">और भी</string>
+    <string name="dashboard_safety_line_title">याद रखें</string>
+    <string name="safety_line_en">KavachCall detects warning language. It cannot lock your bank account or block transactions.</string>
+    <string name="safety_line_hi">कवच कॉल चेतावनी भाषा पहचानता है। यह आपका बैंक खाता लॉक नहीं कर सकता और लेनदेन रोक नहीं सकता।</string>
+
+    <string name="monitoring_title">मॉनिटरिंग</string>
+    <string name="monitoring_truth_en">KavachCall cannot capture other apps\' call audio. Android does not allow that. Assisted monitoring checks the speech that this app can hear while it is running.</string>
+    <string name="monitoring_truth_hi">कवच कॉल किसी और ऐप की कॉल ऑडियो नहीं सुन सकता। एंड्रॉइड यह अनुमति नहीं देता। सहायक मॉनिटरिंग उसी भाषा की जाँच करती है जो यह ऐप चलते समय सुन सकता है।</string>
+    <string name="monitoring_capabilities">डिवाइस क्षमताएँ (लाइव जाँच)</string>
+    <string name="cap_mic_permission">माइक्रोफ़ोन अनुमति</string>
+    <string name="cap_recognition">प्लेटफ़ॉर्म स्पीच पहचान</string>
+    <string name="cap_on_device_api">ऑन-डिवाइस पहचान API</string>
+    <string name="cap_bundled_model">बंडल ऑफ़लाइन मॉडल</string>
+    <string name="cap_monitoring_active">मॉनिटरिंग सक्रिय</string>
+    <string name="cap_mic_self_test">मेरा माइक्रोफ़ोन जाँचें (2 सेकंड)</string>
+    <string name="monitoring_assisted_title">सहायक मॉनिटरिंग का क्या मतलब है</string>
+    <string name="monitoring_assisted_en">System speech engine से पहचाना टेक्स्ट डिवाइस के जोखिम इंजन से जाँचा जाता है। पहचाना टेक्स्ट अपलोड नहीं होता।</string>
+    <string name="monitoring_assisted_hi">सिस्टम स्पीच इंजन से पहचाना गया टेक्स्ट डिवाइस के जोखिम इंजन द्वारा जाँचा जाता है। पहचाना गया टेक्स्ट अपलोड नहीं होता।</string>
+    <string name="asr_network_title">नेटवर्क पहचान (ऑफ़लाइन मोड)</string>
+    <string name="asr_network_label">नेटवर्क-आधारित स्पीच पहचान की अनुमति दें</string>
+    <string name="asr_network_detail">बंद = सख्त ऑफ़लाइन: "नेटवर्क चाहिए" स्थिति के साथ रुक जाता है, चुपचाप नेटवर्क उपयोग नहीं करता। चालू = प्लेटफ़ॉर्म पहचानकर्ता ऑडियो भेज सकता है (उसका व्यवहार, हमारा नहीं)।</string>
+    <string name="monitoring_notification_note">एंड्रॉइड सेटिंग्स में नोटिफ़िकेशन ब्लॉक हो सकते हैं; ऐप की चेतावनियाँ फिर भी दिखती हैं।</string>
+    <string name="notif_channel_monitoring">मॉनिटरिंग स्थिति</string>
+    <string name="notif_channel_alerts">जोखिम अलर्ट</string>
+    <string name="notif_monitoring_title">कवच कॉल मॉनिटरिंग चालू है</string>
+    <string name="notif_monitoring_text">माइक्रोफ़ोन इंडिकेटर चालू है। खोलने के लिए टैप करें, या यहीं रोकें।</string>
+    <string name="alert_red_title">कवच कॉल: उच्च-जोखिम भाषा पैटर्न</string>
+    <string name="alert_orange_title">कवच कॉल: चिंताजनक भाषा पैटर्न</string>
+    <string name="alert_body">कृपया कॉल रोकें और किसी भरोसेमंद व्यक्ति से पुष्टि करें।</string>
+
+    <string name="risk_title">जोखिम गेज</string>
+    <string name="risk_heuristic_note">ह्यूरिस्टिक जोखिम स्कोर — पैटर्न का सारांश, प्रमाण या संभावना नहीं।</string>
+    <string name="risk_stages_title">मिले चरण</string>
+    <string name="risk_explanation_title">यह स्कोर क्यों</string>
+    <string name="risk_no_evidence">विश्लेषित भाषा में कोई जबरदस्ती पैटर्न नहीं मिला।</string>
+    <string name="risk_start_cooloff">15 मिनट की शांति शुरू करें</string>
+
+    <string name="reality_orange_title">रुकें और पुष्टि करें</string>
+    <string name="reality_red_title">अभी कॉल रोकें और पुष्टि करें</string>
+    <string name="reality_check_en">Have you confirmed this caller is genuine with someone you trust?</string>
+    <string name="reality_check_hi">क्या आपने किसी भरोसेमंद व्यक्ति से यह पुष्टि कर ली है कि कॉल करने वाला असली है?</string>
+    <string name="reality_check_english">कवच कॉल चेतावनी भाषा पहचानता है — लेनदेन रोक नहीं सकता।</string>
+
+    <string name="guardian_title">गार्जियन</string>
+    <string name="guardian_intro_en">किसी भरोसेमंद व्यक्ति को वैकल्पिक अलर्ट। पहचान हमेशा डिवाइस पर होती है — गार्जियन डिलीवरी अतिरिक्त है।</string>
+    <string name="guardian_intro_hi">किसी भरोसेमंद व्यक्ति को वैकल्पिक अलर्ट। पहचान हमेशा डिवाइस पर होती है — गार्जियन डिलीवरी अतिरिक्त है।</string>
+    <string name="guardian_what_is_sent">केवल यही भेजा जाता है</string>
+    <string name="guardian_payload_list">• घटना ID और समय\n• जोखिम टियर और स्कोर\n• मिले चरणों के नाम\n• आपका सहमति टोकन</string>
+    <string name="guardian_never_sent">कभी नहीं भेजा जाता: ऑडियो, पूरा ट्रांसक्रिप्ट, संपर्क, या बैंक से जुड़ी कोई बात।</string>
+    <string name="guardian_setup">सेटअप और सहमति</string>
+    <string name="guardian_name_label">गार्जियन का नाम</string>
+    <string name="guardian_phone_label">गार्जियन का फ़ोन</string>
+    <string name="guardian_relay_label">रिले सर्वर URL (वैकल्पिक)</string>
+    <string name="guardian_consent_label">मैं इन न्यूनतम अलर्ट्स भेजने की सहमति देता/देती हूँ</string>
+    <string name="guardian_consent_detail">कभी भी वापस लिया जा सकता है। बिना रिले URL के अलर्ट बंद रहते हैं।</string>
+    <string name="guardian_save">सहमति सहेजें</string>
+    <string name="guardian_saved_note">सहमति समय-सहित सहेजी गई।</string>
+    <string name="guardian_test_title">डिलीवरी परीक्षण</string>
+    <string name="guardian_test_hint">एक न्यूनतम परीक्षण पेलोड भेजता है। पहचान इस पर निर्भर नहीं है।</string>
+    <string name="guardian_send_test">परीक्षण अलर्ट भेजें</string>
+    <string name="guardian_api_key_label">रिले API कुंजी</string>
+    <string name="guardian_api_key_note">रिले संचालक से प्राप्त करें। केवल इस डिवाइस पर सहेजी जाती है — APK में कभी शामिल नहीं होती।</string>
+    <string name="guardian_revoke_title">सहमति वापस लें</string>
+    <string name="guardian_revoke_detail">भविष्य के सभी गार्जियन अलर्ट तुरंत बंद।</string>
+    <string name="guardian_revoke">गार्जियन सहमति रद्द करें</string>
+    <string name="guardian_revoked_note">गार्जियन सहमति रद्द की गई।</string>
+
+    <string name="incidents_title">घटना इतिहास</string>
+    <string name="incidents_no_consent">स्थानीय इतिहास बंद है। चाहें तो सेटिंग्स में चालू करें।</string>
+    <string name="incidents_empty">अभी कोई घटना दर्ज नहीं है।</string>
+    <string name="incidents_clear_all">सभी घटनाएँ हटाएँ</string>
+
+    <string name="cooloff_title">शांत हों</string>
+    <string name="cooloff_disclaimer_en">यह एक स्वैच्छिक रिमाइंडर है — यह बैंकिंग लॉक नहीं है और लेनदेन रोक नहीं सकता।</string>
+    <string name="cooloff_disclaimer_hi">यह एक स्वैच्छिक रिमाइंडर है — यह बैंकिंग लॉक नहीं है और लेनदेन रोक नहीं सकता।</string>
+    <string name="cooloff_timer_title">15 मिनट की शांति</string>
+    <string name="cooloff_start">15 मिनट शुरू करें</string>
+    <string name="cooloff_reset">शांति समाप्त करें</string>
+    <string name="cooloff_checklist_title">कुछ भी देने से पहले</string>
+    <string name="cooloff_item1">फ़ोन रोकें और आधिकारिक नंबर खुद डायल करें</string>
+    <string name="cooloff_item2">पहले परिवार या दोस्त से बात करें</string>
+    <string name="cooloff_item3">OTP, PIN या कार्ड नंबर कभी न बताएँ</string>
+    <string name="cooloff_item4">सरकारी दफ़्तर कभी तुरंत भुगतान नहीं माँगते</string>
+    <string name="cooloff_report_title">शिकायत करें</string>
+    <string name="cooloff_report_body">अगर पैसे या जानकारी दे चुके हैं, तो नीचे दिए आधिकारिक चैनल पर तुरंत शिकायत करें।</string>
+    <string name="cooloff_call_1930">1930 पर कॉल करें (साइबर फ़्रॉड हेल्पलाइन)</string>
+    <string name="cooloff_open_cybercrime">cybercrime.gov.in खोलें</string>
+
+    <string name="emergency_title">आपातकालीन मदद</string>
+    <string name="emergency_intro_en">आधिकारिक चैनल सीधे उपयोग करें। कवच कॉल अपने आप किसी से संपर्क नहीं करता।</string>
+    <string name="emergency_intro_hi">सीधे आधिकारिक चैनल का उपयोग करें। कवच कॉल अपने आप किसी से संपर्क नहीं करता।</string>
+    <string name="emergency_1930_title">साइबर फ़्रॉड हेल्पलाइन</string>
+    <string name="emergency_1930_body">1930 भारत की राष्ट्रीय साइबर फ़्रॉड हेल्पलाइन है। गोल्डन आवर में शिकायत करें।</string>
+    <string name="emergency_portal_title">राष्ट्रीय साइबर अपराध पोर्टल</string>
+    <string name="emergency_portal_body">cybercrime.gov.in पर शिकायत दर्ज करें — यह मुफ़्त और आधिकारिक है।</string>
+    <string name="emergency_steps_title">अगर पैसे जा चुके हैं</string>
+    <string name="emergency_steps_body">1. तुरंत 1930 पर कॉल करें।\n2. बैंक को बताएँ और लेनदेन रोकने को कहें।\n3. कॉल रिकॉर्ड और संदेश सहेजें।\n4. ऑनलाइन शिकायत दर्ज करें।</string>
+
+    <string name="model_status_title">मॉडल स्थिति</string>
+    <string name="model_status_intro_en">ईमानदार क्षमता रिपोर्ट: क्या काम करता है, क्या नहीं, और क्यों।</string>
+    <string name="model_status_intro_hi">ईमानदार क्षमता रिपोर्ट: क्या काम करता है, क्या नहीं, और क्यों।</string>
+    <string name="model_status_providers">प्रोवाइडर</string>
+    <string name="provider_demo">डेमो इंजन (टेक्स्ट इनपुट)</string>
+    <string name="provider_system_asr">सिस्टम स्पीच पहचान</string>
+    <string name="provider_raw_model">बंडल ऑफ़लाइन मॉडल</string>
+    <string name="provider_detection_engine">जोखिम पहचान इंजन</string>
+    <string name="provider_ready">तैयार</string>
+    <string name="provider_unavailable">इस डिवाइस पर उपलब्ध नहीं</string>
+    <string name="provider_not_bundled">इस बिल्ड में शामिल नहीं</string>
+    <string name="model_status_blocker_title">ऑफ़लाइन मॉडल का सटीक अवरोध</string>
+    <string name="model_status_blocker_body">यह बिल्ड Vosk या whisper.cpp मॉडल शामिल नहीं करता। मॉडल फ़ाइलें बिल्ड वातावरण से नहीं मिल सकतीं, इसलिए सहायक मोड प्लेटफ़ॉर्म स्पीच पहचानकर्ता का उपयोग करता है।</string>
+    <string name="model_status_blocker_what_needed">अवरोध हटाने के लिए: CI से पहुँच योग्य मॉडल रिपॉज़िटरी (git LFS या रिलीज़ एसेट) और स्पीच लेयर में एकीकरण टास्क — SpeechProvider पहले से तैयार है।</string>
+    <string name="model_status_network_title">क्या पहचान को इंटरनेट चाहिए?</string>
+    <string name="model_status_network_body">नहीं। जोखिम इंजन पूरी तरह इसी डिवाइस पर चलता है। केवल वैकल्पिक गार्जियन रिले डिलीवरी नेटवर्टवर्क का उपयोग करती है, और वह भी आपके चालू करने के बाद।</string>
+    <string name="model_status_probe_title">प्लेटफ़ॉर्म पहचानकर्ता प्रोब</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_consents">सहमतियाँ</string>
+    <string name="settings_transcript_note">ट्रांसक्रिप्ट अंश डिफ़ॉल्ट रूप से बंद हैं और कभी डिवाइस से बाहर नहीं जाते।</string>
+    <string name="settings_data_title">आपका डेटा</string>
+    <string name="settings_data_body">कवच कॉल जो भी सहेजता है वह केवल इसी डिवाइस पर रहता है।</string>
+    <string name="settings_clear_data">स्थानीय घटना इतिहास हटाएँ</string>
+    <string name="settings_cleared_note">स्थानीय घटना इतिहास हटाया गया।</string>
+    <string name="settings_about_title">के बारे में</string>
+    <string name="settings_about_body">कवच कॉल MVP — हिंदी, अंग्रेज़ी और हिंग्लिश के लिए ह्यूरिस्टिक, गैर-दंडात्मक चेतावनी-भाषा पहचान। बैंकिंग-सुरक्षा उत्पाद नहीं।</string>
+
+    <string name="demo_title">डेमो मोड</string>
+    <string name="demo_banner">नकली डेमो — कोई फ़ोन कॉल विश्लेषित नहीं हो रही। परिणाम असली इंजन से डेमो टेक्स्ट पर आते हैं।</string>
+    <string name="demo_scenarios_title">स्क्रिप्टेड परिदृश्य</string>
+    <string name="demo_playing">चल रहा है: %1$s …</string>
+    <string name="demo_free_text_title">आपका अपना टेक्स्ट</string>
+    <string name="demo_free_text_hint">कोई भी हिंदी, अंग्रेज़ी या हिंग्लिश संदेश डालें — असली इंजन इसे स्कोर करेगा।</string>
+    <string name="demo_free_text_label">संदेश टेक्स्ट</string>
+    <string name="demo_analyze">असली इंजन से जाँचें</string>
+    <string name="demo_result_title">इंजन परिणाम</string>
+    <string name="demo_reset">इंजन स्थिति रीसेट करें</string>
+</resources>

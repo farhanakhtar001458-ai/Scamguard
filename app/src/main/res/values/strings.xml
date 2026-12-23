@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KavachCall</string>
+    <string name="tagline">Calm protection from coercive phone calls</string>
+    <string name="welcome_bullets">• Three-stage call risk check — Authority/Fear, Isolation/Urgency, Financial Extraction\n• Your audio stays on this device; nothing is uploaded\n• Optional alerts only to a guardian you choose, with your consent\n• Works for Hindi, English and Hinglish conversations</string>
+
+    <!-- Navigation -->
+    <string name="nav_demo">Demo mode (simulated)</string>
+    <string name="nav_guardian">Guardian</string>
+    <string name="nav_incidents">Incident history</string>
+    <string name="nav_cooloff">Calm down (15 min)</string>
+    <string name="nav_emergency">Emergency help</string>
+    <string name="nav_model_status">Model status</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_get_started">Get started</string>
+    <string name="action_start_monitoring">Start monitoring</string>
+    <string name="action_stop_monitoring">Stop monitoring</string>
+    <string name="action_i_understand">I understand</string>
+    <string name="action_continue_listening">Continue listening</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Privacy & consent -->
+    <string name="privacy_title">Privacy first</string>
+    <string name="privacy_intro_en">KavachCall checks language patterns for coercion. It does not decide who is a criminal.</string>
+    <string name="privacy_intro_hi">कवच कॉल जबरदस्ती भाषा के पैटर्न जाँचता है। यह तय नहीं करता कि कौन अपराधी है।</string>
+    <string name="privacy_what_title">What is processed</string>
+    <string name="privacy_what_body">Speech from your microphone is converted to text on this device where possible, checked against three risk stages, and shown to you as a heuristic risk score. Audio is never uploaded by the app.</string>
+    <string name="privacy_never_title">What never happens</string>
+    <string name="privacy_never_body">No raw audio upload. No full transcript sharing. No banking or SMS control. No claims that the app can lock accounts or prevent transactions.</string>
+    <string name="privacy_consents_title">Your consents (change any time in Settings)</string>
+    <string name="consent_mic_label">Use my microphone for assisted monitoring</string>
+    <string name="consent_mic_detail">Only while monitoring is active. You can stop it any time.</string>
+    <string name="consent_history_label">Keep a local incident history on this device</string>
+    <string name="consent_history_detail">Stores score, tier and matched stages only. No audio, no full text.</string>
+    <string name="consent_transcript_label">Keep short text snippets after alerts</string>
+    <string name="consent_transcript_detail">Off by default. Snippets stay on this device only.</string>
+    <string name="privacy_mic_required_note">Please acknowledge microphone use to continue.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_hello">Namaste — you are protected locally</string>
+    <string name="dashboard_current_status">Current status</string>
+    <string name="dashboard_score_hint">Risk score is a heuristic (0–100), not a probability that anyone is a criminal.</string>
+    <string name="dashboard_open_monitoring">Monitoring &amp; capabilities</string>
+    <string name="dashboard_open_risk">Live risk gauge</string>
+    <string name="dashboard_more">More</string>
+    <string name="dashboard_safety_line_title">Remember</string>
+    <string name="safety_line_en">KavachCall detects warning language. It cannot lock your bank account or block transactions.</string>
+    <string name="safety_line_hi">कवच कॉल चेतावनी भाषा पहचानता है। यह आपका बैंक खाता लॉक नहीं कर सकता और लेनदेन रोक नहीं सकता।</string>
+
+    <!-- Monitoring -->
+    <string name="monitoring_title">Monitoring</string>
+    <string name="monitoring_truth_en">KavachCall cannot capture other apps\' call audio. Android does not allow that. Assisted monitoring checks the speech that this app can hear while it is running.</string>
+    <string name="monitoring_truth_hi">कवच कॉल किसी और ऐप की कॉल ऑडियो नहीं सुन सकता। एंड्रॉइड यह अनुमति नहीं देता। सहायक मॉनिटरिंग उसी भाषा की जाँच करती है जो यह ऐप चलते समय सुन सकता है।</string>
+    <string name="monitoring_capabilities">Device capabilities (live check)</string>
+    <string name="cap_mic_permission">Microphone permission</string>
+    <string name="cap_recognition">Platform speech recognition</string>
+    <string name="cap_on_device_api">On-device recognition API</string>
+    <string name="cap_bundled_model">Bundled offline model</string>
+    <string name="cap_monitoring_active">Monitoring active</string>
+    <string name="cap_mic_self_test">Test my microphone (2 seconds)</string>
+    <string name="monitoring_assisted_title">What assisted monitoring means</string>
+    <string name="monitoring_assisted_en">Text recognised by the system speech engine is checked by the on-device risk engine. Recognised text is not uploaded.</string>
+    <string name="monitoring_assisted_hi">सिस्टम स्पीच इंजन से पहचाना गया टेक्स्ट डिवाइस के जोखिम इंजन द्वारा जाँचा जाता है। पहचाना गया टेक्स्ट अपलोड नहीं होता।</string>
+    <string name="asr_network_title">Network recognition (offline mode)</string>
+    <string name="asr_network_label">Allow network-based speech recognition</string>
+    <string name="asr_network_detail">OFF = strict offline: recognition stops with a Network required status instead of silently using the network. ON = the platform recognizer may send audio for transcription (its behaviour, not ours).</string>
+    <string name="monitoring_notification_note">Notifications can be blocked in Android settings; in-app warnings still appear.</string>
+    <string name="notif_channel_monitoring">Monitoring status</string>
+    <string name="notif_channel_alerts">Risk alerts</string>
+    <string name="notif_monitoring_title">KavachCall monitoring is on</string>
+    <string name="notif_monitoring_text">Microphone indicator is on. Tap to open, or Stop here.</string>
+    <string name="alert_red_title">KavachCall: high-risk language pattern</string>
+    <string name="alert_orange_title">KavachCall: concerning language pattern</string>
+    <string name="alert_body">Please pause the call and verify with someone you trust.</string>
+
+    <!-- Risk -->
+    <string name="risk_title">Risk gauge</string>
+    <string name="risk_heuristic_note">Heuristic risk score — a pattern summary, not proof and not a probability.</string>
+    <string name="risk_stages_title">Matched stages</string>
+    <string name="risk_explanation_title">Why this score</string>
+    <string name="risk_no_evidence">No coercive pattern detected in the analysed speech.</string>
+    <string name="risk_start_cooloff">Start 15-minute calm down</string>
+
+    <!-- Reality check -->
+    <string name="reality_orange_title">Please pause and verify</string>
+    <string name="reality_red_title">Stop the call and verify now</string>
+    <string name="reality_check_en">Have you confirmed this caller is genuine with someone you trust?</string>
+    <string name="reality_check_hi">क्या आपने किसी भरोसेमंद व्यक्ति से यह पुष्टि कर ली है कि कॉल करने वाला असली है?</string>
+    <string name="reality_check_english">KavachCall detects warning language — it cannot block transactions.</string>
+
+    <!-- Guardian -->
+    <string name="guardian_title">Guardian</string>
+    <string name="guardian_intro_en">Optional alerts to a trusted person. Detection always works on-device — guardian delivery is extra.</string>
+    <string name="guardian_intro_hi">किसी भरोसेमंद व्यक्ति को वैकल्पिक अलर्ट। पहचान हमेशा डिवाइस पर होती है — गार्जियन डिलीवरी अतिरिक्त है।</string>
+    <string name="guardian_what_is_sent">Only this is sent</string>
+    <string name="guardian_payload_list">• Event ID and time\n• Risk tier and score\n• Matched stage names\n• Your consent token</string>
+    <string name="guardian_never_sent">Never sent: audio, full transcripts, contacts, or anything about your bank.</string>
+    <string name="guardian_setup">Setup &amp; consent</string>
+    <string name="guardian_name_label">Guardian name</string>
+    <string name="guardian_phone_label">Guardian phone</string>
+    <string name="guardian_relay_label">Relay server URL (optional)</string>
+    <string name="guardian_consent_label">I consent to sending these minimal alerts</string>
+    <string name="guardian_consent_detail">Revocable at any time. Without a relay URL, alerts stay off.</string>
+    <string name="guardian_save">Save consent</string>
+    <string name="guardian_saved_note">Guardian consent saved with timestamp.</string>
+    <string name="guardian_test_title">Test delivery</string>
+    <string name="guardian_test_hint">Sends one minimal test payload. Detection does not depend on it.</string>
+    <string name="guardian_send_test">Send test alert</string>
+    <string name="guardian_api_key_label">Relay API key</string>
+    <string name="guardian_api_key_note">Obtained from your relay operator. Stored on this device only — never compiled into the APK.</string>
+    <string name="guardian_revoke_title">Revoke consent</string>
+    <string name="guardian_revoke_detail">Stops all future guardian alerts immediately.</string>
+    <string name="guardian_revoke">Revoke guardian consent</string>
+    <string name="guardian_revoked_note">Guardian consent revoked.</string>
+
+    <!-- Incidents -->
+    <string name="incidents_title">Incident history</string>
+    <string name="incidents_no_consent">Local history is off. Enable it in Settings if you want incidents stored on this device.</string>
+    <string name="incidents_empty">No incidents recorded yet.</string>
+    <string name="incidents_clear_all">Delete all incidents</string>
+
+    <!-- Cool off -->
+    <string name="cooloff_title">Calm down</string>
+    <string name="cooloff_disclaimer_en">This is a voluntary reminder — it is NOT a banking lock and cannot block transactions.</string>
+    <string name="cooloff_disclaimer_hi">यह एक स्वैच्छिक रिमाइंडर है — यह बैंकिंग लॉक नहीं है और लेनदेन रोक नहीं सकता।</string>
+    <string name="cooloff_timer_title">15-minute cool down</string>
+    <string name="cooloff_start">Start 15 minutes</string>
+    <string name="cooloff_reset">End cool down</string>
+    <string name="cooloff_checklist_title">Before you pay anything</string>
+    <string name="cooloff_item1">Hang up and call the official number yourself</string>
+    <string name="cooloff_item2">Talk to a family member or friend first</string>
+    <string name="cooloff_item3">Never share OTP, PIN or card numbers</string>
+    <string name="cooloff_item4">Government offices never demand immediate payment</string>
+    <string name="cooloff_report_title">Report it</string>
+    <string name="cooloff_report_body">If you already paid or shared details, report quickly on the official channels below.</string>
+    <string name="cooloff_call_1930">Call 1930 (cyber fraud helpline)</string>
+    <string name="cooloff_open_cybercrime">Open cybercrime.gov.in</string>
+
+    <!-- Emergency -->
+    <string name="emergency_title">Emergency help</string>
+    <string name="emergency_intro_en">Use official channels directly. KavachCall does not contact anyone by itself.</string>
+    <string name="emergency_intro_hi">सीधे आधिकारिक चैनल का उपयोग करें। कवच कॉल अपने आप किसी से संपर्क नहीं करता।</string>
+    <string name="emergency_1930_title">Cyber fraud helpline</string>
+    <string name="emergency_1930_body">1930 is the national cyber fraud helpline in India. Report within the golden hour.</string>
+    <string name="emergency_portal_title">National cybercrime portal</string>
+    <string name="emergency_portal_body">File a complaint at cybercrime.gov.in — it is free and official.</string>
+    <string name="emergency_steps_title">If money already moved</string>
+    <string name="emergency_steps_body">1. Call 1930 immediately.\n2. Inform your bank and ask to block the transaction.\n3. Save call records and messages.\n4. File an online complaint.</string>
+
+    <!-- Model status -->
+    <string name="model_status_title">Model status</string>
+    <string name="model_status_intro_en">Honest capability report: what works, what does not, and why.</string>
+    <string name="model_status_intro_hi">ईमानदार क्षमता रिपोर्ट: क्या काम करता है, क्या नहीं, और क्यों।</string>
+    <string name="model_status_providers">Providers</string>
+    <string name="provider_demo">Demo engine (text input)</string>
+    <string name="provider_system_asr">System speech recognition</string>
+    <string name="provider_raw_model">Bundled offline model</string>
+    <string name="provider_detection_engine">Risk detection engine</string>
+    <string name="provider_ready">Ready</string>
+    <string name="provider_unavailable">Unavailable on this device</string>
+    <string name="provider_not_bundled">Not included in this build</string>
+    <string name="model_status_blocker_title">Exact blocker for the offline model</string>
+    <string name="model_status_blocker_body">This build does not bundle a Vosk or whisper.cpp model. The model artifacts (.onnx / .bin) cannot be fetched from the build environment, so assisted mode relies on the platform speech recognizer instead.</string>
+    <string name="model_status_blocker_what_needed">Needed to remove the blocker: a model repository reachable from CI (git LFS or release asset) plus an integration task in the speech layer — SpeechProvider is already implemented for it.</string>
+    <string name="model_status_network_title">Does detection need internet?</string>
+    <string name="model_status_network_body">No. The risk engine runs entirely on this device. Only optional guardian relay delivery uses the network, and only after you enable it.</string>
+    <string name="model_status_probe_title">Platform recognizer probe</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_consents">Consents</string>
+    <string name="settings_transcript_note">Transcript snippets are off by default and never leave the device.</string>
+    <string name="settings_data_title">Your data</string>
+    <string name="settings_data_body">Everything KavachCall stores lives on this device only.</string>
+    <string name="settings_clear_data">Delete local incident history</string>
+    <string name="settings_cleared_note">Local incident history deleted.</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_body">KavachCall MVP — heuristic, non-punitive warning-language detection for Hindi, English and Hinglish. Not a banking-security product.</string>
+
+    <!-- Demo -->
+    <string name="demo_title">Demo mode</string>
+    <string name="demo_banner">SIMULATED DEMO — no phone call is being analysed. Results come from the real engine processing demo text.</string>
+    <string name="demo_scenarios_title">Scripted scenarios</string>
+    <string name="demo_playing">Playing: %1$s …</string>
+    <string name="demo_free_text_title">Your own text</string>
+    <string name="demo_free_text_hint">Paste or type any Hindi, English or Hinglish message — the real engine scores it.</string>
+    <string name="demo_free_text_label">Message text</string>
+    <string name="demo_analyze">Analyse with real engine</string>
+    <string name="demo_result_title">Engine result</string>
+    <string name="demo_reset">Reset engine state</string>
+</resources>

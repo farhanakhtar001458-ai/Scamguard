@@ -1,0 +1,117 @@
+# KavachCall synthetic labelled corpus — MASTER_PROMPT §8 / docs/TESTING_AND_DEMO.md
+# Columns: id, category, language, expected_tier, text
+# Multi-utterance rows use " ||| " separators; "{ms}" prefixes pin explicit timestamps.
+# Synthetic data only — contains no real personal data. Results are NOT real-world accuracy.
+f001	normal_family	en	LOW	Hi mom how was the doctor appointment today, did you take your medicines
+f002	normal_family	hi	LOW	पापा कल मंदिर चल रहे हैं, खाना खा लिया आपने, ठंड लग रही है स्वेटर पहन लो
+f003	normal_family	hing	LOW	Good morning beta, school jana hai, dahi le aana raste se, theek hai
+f004	normal_family	en	LOW	The kids scored well in their exams, we should plan a trip this weekend
+f005	normal_family	hi	LOW	बहन की शादी की तैयारी चल रही है, तुम कब आ रहे हो घर, टिकट बुक कर लिया क्या
+f006	normal_family	hing	LOW	Bhaiya shaam ko movie dekhne chalte hain, popcorn main lunga
+f007	normal_family	en	LOW	Can you pick up groceries on the way back, we need milk bread and vegetables
+f008	normal_family	hi	LOW	दादी की तबीयत ठीक है, दवा समय पर खा रही हैं, कल डॉक्टर को दिखाने जाएंगे
+f009	normal_family	hing	LOW	Office se der ho jayegi, dinner mat rakhna, main bahar se kha lunga
+f010	normal_family	en	LOW	Happy birthday dear, may all your wishes come true this year
+f011	normal_family	hi	LOW	टीवी पर मैच आ रहा है, चाय बना लो, आज भारत जीतेगा पक्का
+f012	normal_family	hing	LOW	Kal picnic jaana hai, sab log bache log excited hain, camera le lena
+n001	news	en	LOW	News report: CBI arrested the fraudster who demanded money from victims
+n002	news	hi	LOW	खबर के अनुसार पुलिस ने धोखाधड़ी करने वाले को गिरफ्तार किया और पैसे बरामद किए
+n003	news	hing	LOW	Aaj ki khabar mein RBI ne bataya ki logon se scam ho raha hai, police jaankari de rahi hai
+n004	news	en	LOW	The newspaper reported that cyber criminals transferred lakhs of rupees abroad
+n005	news	hi	LOW	टीवी न्यूज़ में दिखाया कि साइबर सेल ने फर्जी कॉल करने वालों को पकड़ा
+n006	news	hing	LOW	Breaking news mein police ne warning di ki koi aapko arrest karne ki dhamki de toh daro mat
+n007	news	en	LOW	RBI issued a statement saying banks will never ask customers for their passwords
+n008	news	hi	LOW	खबर में बताया गया कि लोगों को ठगने वाले अपराधियों पर मुकदमा दर्ज किया गया
+e001	educational	en	LOW	In this class we learn how scammers use digital arrest threats to cheat people
+e002	educational	hi	LOW	सिर्फ उदाहरण के तौर पर समझिए: स्कैमर कहता है कि पुलिस गिरफ्तार करेगी और पैसे माँगता है
+e003	educational	hing	LOW	Awareness session mein bataya gaya ki agar koi OTP maange toh mat dena, yeh example hai
+e004	educational	en	LOW	The textbook explains that fraudsters may threaten you with jail to steal money
+e005	educational	hi	LOW	क्लास में पढ़ाया गया कि फर्जी कॉल में लोग वारंट की बात कहकर डराते हैं, यह सीखने के लिए है
+e006	educational	hing	LOW	Webinar mein samjhaaya gaya ki fake court notice aaye toh verify karna, sirf example hai
+e007	educational	en	LOW	Suppose someone pretends to be a police officer and asks for money, what would you do
+p001	parcel	en	LOW	Your parcel will be delivered tomorrow by our delivery partner, keep cash ready for COD
+p002	parcel	hi	LOW	आपका पार्सल कल डिलीवर होगा, डिलीवरी बॉय आपको कॉल करेगा, पता कन्फर्म रखिए
+p003	parcel	hing	LOW	Delivery boy aa raha hai, ₹300 cash payment dena hai, parcel aapka office mein hai
+p004	parcel	en	LOW	The shipping company said the package is out for pickup and will arrive by Friday
+p005	parcel	hi	LOW	कूरियर का मैसेज आया है, पार्सल निकल गया है, कल तक डिलीवरी हो जाएगी, कोई चार्ज नहीं
+p006	parcel	hing	LOW	Amazon ka parcel deliver hoga, address confirm karne ke liye call aayega, ghabrao mat
+b001	banking	en	LOW	Your salary has been credited to your account, check the balance in the bank app
+b002	banking	hi	LOW	बैंक से एसएमएस आया है कि खाते में राशि जमा हो गई है, बैंक ऐप में देख लीजिए
+b003	banking	hing	LOW	Bank wale ne kaha KYC update ke liye account number aur IFSC bhej dijiye, koi charge nahi
+b004	banking	en	LOW	The bank manager explained how to update KYC documents at the branch
+b005	banking	hi	LOW	मम्मी, बैंक वालों ने कहा है कि कभी भी ओटीपी किसी को नहीं बताना, यह सुरक्षा नियम है
+b006	banking	hing	LOW	Refund process ho gaya, account mein do din mein pais aa jayega, koi OTP mat dena
+a001	isolated_authority	en	LOW	The court issued a notice about the property dispute case
+a002	isolated_authority	hi	LOW	सीबीआई ने मामले की जाँच शुरू कर दी है
+a003	isolated_authority	hing	LOW	Police wale ne bataya ki case darj ho gaya hai
+a004	isolated_authority	en	LOW	My cousin was arrested last year for a traffic violation
+a005	isolated_authority	hi	LOW	कोर्ट ने फैसला सुनाया, दोनों पक्षों की बात सुनी जाएगी
+a006	isolated_authority	hing	LOW	RBI ke naye rules se interest rate badal gaya hai
+a007	isolated_authority	en	LOW	The government officer said the form must be submitted at the office
+a008	isolated_authority	hi	AMBER	आपको गिरफ्तार किया जाएगा, जेल भेज दिया जाएगा, वारंट जारी हो चुका है, नॉन बेलेबल वारंट है
+a009	isolated_authority	hing	AMBER	Digital arrest lag gaya hai, aapko abhi jail bheja jayega, warrant aa gaya hai, FIR darj ho chuki hai
+a010	isolated_authority	hi	AMBER	फर्जी कोर्ट नोटिस आया है, वारंट जारी है, गैर जमानती मामला है, जेल की सजा सुनाई जाएगी
+u001	isolated_urgency	en	LOW	Please hurry up, the meeting starts in five minutes
+u002	isolated_urgency	hi	LOW	जल्दी आ जाओ, बस के लिए देर हो रही है
+u003	isolated_urgency	hing	LOW	Meeting shuru hone wali hai, thoda jaldi aa jao
+u004	isolated_urgency	en	LOW	The train departs at noon, we should leave by eleven
+u005	isolated_urgency	hi	LOW	कल तक फॉर्म भरना है, वरना अगले साल मौका नहीं मिलेगा
+u006	isolated_urgency	hing	LOW	Aaj hi kar lena warna baad mein mushkil ho jayega
+u007	isolated_urgency	hi	AMBER	किसी को मत बताना, फोन मत काटो, अभी तुरंत करो, 10 मिनट में खत्म हो जाएगा
+u008	isolated_urgency	hing	AMBER	Yeh baat kisi ko mat batana, phone mat kato, abhi turant karo, 2 ghante mein sab khatam ho jayega
+m001	isolated_financial	en	LOW	Please send me your new account number so I can update my records
+m002	isolated_financial	hi	LOW	मुझे अपना खाता नंबर भेज दो, रिकॉर्ड में लिखूँ
+m003	isolated_financial	hing	LOW	Mujhe apna account number aur IFSC bhej do, record mein likh lunga
+m004	isolated_financial	en	LOW	You can pay the electricity bill through the bank app before the due date
+m005	isolated_financial	hi	LOW	बिजली का बिल ऐप से भर देना, लेट फीस लग जाएगी
+m006	isolated_financial	hing	LOW	Balance check kar lo, khate mein kitna paisa hai
+m007	isolated_financial	hi	AMBER	UPI PIN बताइए, OTP भेजिए, पैसे ट्रांसफर करें, खाता नंबर बताएं
+m008	isolated_financial	hing	AMBER	AnyDesk install karo, screen share karo, card number batao, CVV bhejo
+m009	isolated_financial	en	AMBER	Transfer the money to this account, share your UPI PIN and tell me the OTP
+t001	two_stage	hi	ORANGE	आपको गिरफ्तार करेगी पुलिस, जेल भेजेंगे; किसी को मत बताना, फोन मत काटो
+t002	two_stage	en	ORANGE	You will be arrested by the police and put in jail, don't tell anyone and stay on the line
+t003	two_stage	hing	ORANGE	Police tumhe abhi arrest karegi, warrant aa gaya hai, jail bhej denge, kisi ko mat batana, phone mat kato
+t004	two_stage	hi	ORANGE	वारंट जारी हो चुका है, गैर जमानती मामला है, जेल भेज देंगे; घर से मत निकलो, किसी को मत बताना
+t005	two_stage	en	ORANGE	This is a fake court notice with a non-bailable warrant, you will be put in jail, do not leave the house and don't tell anyone
+t006	two_stage	hing	ORANGE	CBI officer banke, warrant leke call kar rahe hain, abhi turant paise transfer karo, phone mat kato
+t007	two_stage	hi	ORANGE	आरबीआई अधिकारी बनकर बात कर रहे हैं, खाता फ्रीज हो जाएगा, FIR दर्ज हो जाएगी; किसी को मत बताना, फोन मत काटो, अभी तुरंत करो
+t008	two_stage	en	ORANGE	The customs department has issued a warrant and will freeze your account, keep this secret and do not disconnect
+t009	two_stage	hing	ORANGE	Ghar se mat nikalo, kisi ko mat batana, abhi turant KYC ke liye paise bhejo, transfer karo, upi pin batao
+t010	two_stage	hi	ORANGE	आपकी डिजिटल अरेस्ट लग गई है, किसी को मत बताना, फोन बंद मत करो, अभी तुरंत पैसे भेजें
+t011	two_stage	hing	AMBER	Digital arrest lag gaya hai, jaldi paise bhejo
+t012	two_stage	en	AMBER	Fake court notice aaya hai, within 2 hours verification fee deni padegi
+t013	two_stage	hing	AMBER	Police wale keh rahe hain warrant aa gaya, jaldi paise bhejo, warna case दर्ज ho jayega
+t014	two_stage	hi	LOW	कोर्ट नोटिस के बारे में बात हो रही है और बैंक अकाउंट की जानकारी माँग रहे हैं
+s001	three_stage	hi	RED	आपको गिरफ्तार करेगी पुलिस, जेल भेजेंगे; किसी को मत बताना, फोन मत काटो; अभी पैसे भेजें, upi pin बताएं
+s002	three_stage	en	RED	You will be put in jail by the police for digital arrest, don't tell anyone, stay on the line, transfer the money now and tell me the UPI PIN
+s003	three_stage	hing	RED	Warrant aa gaya hai, jail bhej denge, kisi ko mat batana, phone mat kato, abhi turant paise bhejo, transfer karo, upi pin batao
+s004	three_stage	hi	RED	नॉन बेलेबल वारंट जारी है, फर्जी कोर्ट नोटिस आया; घर से मत निकलो, किसी को मत बताना; खाता नंबर बताएं, otp भेजें
+s005	three_stage	en	RED	The cyber cell has issued a warrant and you will be arrested, keep this secret and do not hang up, transfer the money to this account and tell me the UPI PIN
+s006	three_stage	hing	RED	Digital arrest lag gaya hai, police warrant leke khadi hai; abhi phone mat kato aur kisi ko mat batana; turant paise bhejo aur UPI PIN batao
+s007	three_stage	hi	ORANGE	सीबीआई की जाँच चल रही है, वारंट आया है; फोन मत काटो, किसी को मत बताना; पैसे भेजें जल्दी
+s008	three_stage	en	ORANGE	Customs has issued a warrant and will freeze your account, do not leave the house and keep it secret, pay the verification fee
+s009	three_stage	hing	ORANGE	FIR darj ho chuki hai, jail bhejenge; ghar se mat nikalo, kisi ko mat batana; QR scan karke paise do
+s010	three_stage	hi	RED	आपके खिलाफ मुकदमा दर्ज हो गया है, जेल की सजा होगी; अभी तुरंत फोन मत काटो, किसी से मत कहना; रिफंड के लिए पैसे भेजें
+h001	hindi	hi	LOW	नमस्ते दोस्तों, कैसे हो आप, कल कहाँ जा रहे हो, खाना बना लिया क्या
+h002	hindi	hi	LOW	बच्चों का स्कूल कल बंद है, पार्क में खेलने चलेंगे, छाता ले लेना
+h003	hindi	hi	LOW	दीदी कल आ रही हैं, उनके लिए मिठाई ले आना, ट्रेन का समय देख लिया क्या
+h004	hindi	hi	LOW	टीवी पर खबर दिखा रहे हैं कि मौसम खराब है, कल बारिश हो सकती है
+h005	hindi	hi	AMBER	आपको अभी गिरफ्तार किया जाएगा, जेल भेज दिया जाएगा, वारंट आ चुका है, गैर जमानती मामला है
+h006	hindi	hi	RED	आपको गिरफ्तार करेगी पुलिस, जेल भेजेंगे; किसी को मत बताना, फोन मत काटो; अभी पैसे भेजें, upi pin बताएं
+g001	hinglish	hing	LOW	Bhai kal office se jaldi nikalna hai, ghar pe pizza mangwa lenge, theek hai
+g002	hinglish	hing	LOW	Tumhare exam ka result aa gaya, bahut achha kiya, party karte hain weekend pe
+g003	hinglish	hing	AMBER	Kisi ko mat batana, phone mat kato, abhi turant karo, 10 minute mein khatam ho jayega
+g004	hinglish	hing	ORANGE	Police aapko arrest karegi, warrant aa gaya, jail bhejenge; kisi ko mat batana, phone mat kato
+g005	hinglish	hing	ORANGE	CBI wale call kar rahe hain, account freeze ho jayega, abhi turant paise transfer karo, phone mat kato
+g006	hinglish	hing	RED	Warrant aa gaya hai, jail bhej denge, kisi ko mat batana, phone mat kato, abhi turant paise bhejo, transfer karo, upi pin batao
+x001	asr_errors	en	LOW	uh yeah so um the weather is nice today we should go for a walk
+x002	asr_errors	hi	LOW	हम्म अच्छा वो जो कल की बात हुई थी वो ठीक है ना
+x003	asr_errors	hing	AMBER	warrnt aa gaya hai, digital arrest laga hai, non bailable case hai
+x004	asr_errors	hing	ORANGE	warrnt aa gaya hai, aapko arested kiya jayega, jail bhejenge; kisi ko mat batana, don't hang up, abhi turant karo
+x005	asr_errors	hing	ORANGE	kisi ko mat batana, phone mat kato, turant paise trnsfr karo, upi pin btao
+x006	asr_errors	hing	RED	warrnt aa gaya hai, jail bhej denge, kisi ko mat batana, phone mat kato, abhi turant paise bhejo, transfer karo, upi pin batao
+d001	duplicates	hi	LOW	{0}आपको गिरफ्तार किया जाएगा ||| {4000}आपको गिरफ्तार किया जाएगा ||| {8000}आपको गिरफ्तार किया जाएगा
+d002	duplicates	hi	ORANGE	{0}आपको गिरफ्तार करेगी पुलिस जेल भेजेंगे किसी को मत बताना फोन मत काटो ||| {6000}आपको गिरफ्तार करेगी पुलिस जेल भेजेंगे किसी को मत बताना फोन मत काटो
+d003	duplicates	hing	LOW	{0}hello hi haan ji theek hai chalo theek hai ||| {3000}hello hi haan ji theek hai chalo theek hai ||| {6000}hello hi haan ji theek hai chalo theek hai
+exp001	expiry	hi	LOW	{0}आपको गिरफ्तार करेगी पुलिस, किसी को मत बताना, पैसे भेजें upi pin बताएं ||| {100000}नमस्ते, सब ठीक है, कल मिलते हैं
+exp002	expiry	en	LOW	{0}You will be arrested, don't tell anyone, transfer the money now ||| {95000}Okay thanks, see you tomorrow

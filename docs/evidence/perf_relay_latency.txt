@@ -1,0 +1,6 @@
+relay_latency_ms samples=300 errors=0
+mean_ms=1.509
+p50_ms=1.112
+p95_ms=2.507
+p99_ms=5.179
+max_ms=58.395

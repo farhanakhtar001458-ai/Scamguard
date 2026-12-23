@@ -25,7 +25,13 @@ class GuardianRepository(
     var lastError: String = ""
         private set
 
-    fun recordConsent(name: String, phone: String, relayUrl: String, token: String) {
+    fun recordConsent(
+        name: String,
+        phone: String,
+        relayUrl: String,
+        token: String,
+        apiKey: String = "",
+    ) {
         preferences.guardian = GuardianConfig(
             enabled = true,
             guardianName = name.trim(),
@@ -33,6 +39,7 @@ class GuardianRepository(
             relayUrl = relayUrl.trim(),
             consentToken = token,
             consentGrantedAtMs = System.currentTimeMillis(),
+            relayApiKey = apiKey.trim(),
         )
     }
 
@@ -58,7 +65,9 @@ class GuardianRepository(
     ): AlertDeliveryStatus {
         val cfg = preferences.guardian
         if (!cfg.enabled) return AlertDeliveryStatus.DISABLED
-        if (cfg.relayUrl.isBlank() || cfg.consentToken.isBlank()) return AlertDeliveryStatus.NOT_CONFIGURED
+        if (cfg.relayUrl.isBlank() || cfg.consentToken.isBlank() || cfg.relayApiKey.isBlank()) {
+            return AlertDeliveryStatus.NOT_CONFIGURED
+        }
 
         val body = GuardianPayload.build(
             eventId = eventId,
@@ -70,7 +79,9 @@ class GuardianRepository(
         )
 
         repeat(maxAttempts) { attempt ->
-            when (val res = client.postAlert(cfg.relayUrl, cfg.consentToken, body)) {
+            // Auth header carries the user-entered relay API key; consentToken
+            // stays inside the payload (never in headers/logs).
+            when (val res = client.postAlert(cfg.relayUrl, cfg.relayApiKey, body)) {
                 is RelayClient.Response.Success -> {
                     lastError = ""
                     return AlertDeliveryStatus.DELIVERED

@@ -120,9 +120,17 @@ Verified **unreachable**: `dl.google.com` (Android SDK), `services.gradle.org` (
 - Test defects found and fixed during the gate: `onInitFailure` after shutdown now `Ignore`s; purge-test held frames correctly.
 - Deliverable: `docs/ASR_PRIVACY_VERIFICATION.md` (verified / unverified-on-device / unsupported).
 
+### Gate C — guardian relay backend (done)
+- New `backend/` (Node 22 + TypeScript + Express): `POST /api/guardian/alerts` + `GET /api/health`.
+- Security: Bearer auth (timing-safe, env-only `RELAY_API_KEY`, fail-fast without it), strict **six-field** validation (any `audio`/`transcript`/extra field → 400), per-principal rate limit (429 + Retry-After), server-side idempotency on eventId (duplicate → 200 `duplicate`), bounded in-memory retention (cap 1000 / TTL 24 h, no disk), logs without consentToken or bodies.
+- Honest delivery status: `accepted` + `delivery: queued_for_relay` — never claims a guardian was notified; **configuration blocker documented** (no notification-provider credentials exist here) in `backend/README.md`.
+- Tests: `backend` `node:test` suite → **10 passed, 0 failed** locally (valid, unauthorized, missing field, audio field, transcript field, range checks, malformed JSON, duplicate suppression, rate limit, health).
+- Android wiring: Guardian screen gained a user-entered **Relay API key** field (never embedded in the APK); `RelayClient` now authenticates with it; `GuardianRepository` reports `NOT_CONFIGURED` when key/url/token missing.
+- CI: added `guardian-relay` job (`npm ci && npm test`) alongside the Android job.
+
 ## Next action
 
-Gate C: guardian relay backend (Node + Express, HTTPS-only contract, auth, rate limiting, idempotency, tests) → Gate D: instrumentation tests + device QA checklist → Gate E: performance benchmarks → Gate F: security audit + final release report. Update this file at every gate.
+Gate D: Android instrumentation tests + device QA checklist → Gate E: performance benchmarks (real measurements only) → Gate F: formal security audit + final release report. Update this file at every gate.
 
 ## Important
 

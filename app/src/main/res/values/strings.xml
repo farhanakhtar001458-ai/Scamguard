@@ -111,6 +111,8 @@
     <string name="guardian_test_title">Test delivery</string>
     <string name="guardian_test_hint">Sends one minimal test payload. Detection does not depend on it.</string>
     <string name="guardian_send_test">Send test alert</string>
+    <string name="guardian_api_key_label">Relay API key</string>
+    <string name="guardian_api_key_note">Obtained from your relay operator. Stored on this device only — never compiled into the APK.</string>
     <string name="guardian_revoke_title">Revoke consent</string>
     <string name="guardian_revoke_detail">Stops all future guardian alerts immediately.</string>
     <string name="guardian_revoke">Revoke guardian consent</string>

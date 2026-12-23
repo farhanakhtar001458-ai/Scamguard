@@ -103,6 +103,8 @@
     <string name="guardian_test_title">डिलीवरी परीक्षण</string>
     <string name="guardian_test_hint">एक न्यूनतम परीक्षण पेलोड भेजता है। पहचान इस पर निर्भर नहीं है।</string>
     <string name="guardian_send_test">परीक्षण अलर्ट भेजें</string>
+    <string name="guardian_api_key_label">रिले API कुंजी</string>
+    <string name="guardian_api_key_note">रिले संचालक से प्राप्त करें। केवल इस डिवाइस पर सहेजी जाती है — APK में कभी शामिल नहीं होती।</string>
     <string name="guardian_revoke_title">सहमति वापस लें</string>
     <string name="guardian_revoke_detail">भविष्य के सभी गार्जियन अलर्ट तुरंत बंद।</string>
     <string name="guardian_revoke">गार्जियन सहमति रद्द करें</string>

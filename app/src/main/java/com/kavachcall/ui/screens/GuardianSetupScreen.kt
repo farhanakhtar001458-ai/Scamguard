@@ -44,6 +44,7 @@ fun GuardianSetupScreen(onBack: () -> Unit) {
     var name by remember { mutableStateOf(config.guardianName) }
     var phone by remember { mutableStateOf(config.guardianPhone) }
     var relayUrl by remember { mutableStateOf(config.relayUrl) }
+    var relayApiKey by remember { mutableStateOf(config.relayApiKey) }
     var consentChecked by remember { mutableStateOf(config.enabled) }
     var deliveryStatus by remember { mutableStateOf<AlertDeliveryStatus?>(null) }
     var savedNote by remember { mutableStateOf<String?>(null) }
@@ -95,6 +96,19 @@ fun GuardianSetupScreen(onBack: () -> Unit) {
                     placeholder = { Text("https://… (optional)") },
                 )
                 Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = relayApiKey,
+                    onValueChange = { relayApiKey = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.guardian_api_key_label)) },
+                    placeholder = { Text("••••••••") },
+                )
+                Text(
+                    stringResource(R.string.guardian_api_key_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(8.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth(),
@@ -126,6 +140,7 @@ fun GuardianSetupScreen(onBack: () -> Unit) {
                             } else {
                                 config.consentToken
                             },
+                            apiKey = relayApiKey,
                         )
                         savedNote = savedText
                     },

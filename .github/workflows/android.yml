@@ -2,7 +2,7 @@ name: android-ci
 
 on:
   push:
-    branches: [arena/cfc9f7e5-scamguard]
+    branches: ['arena/**']
   pull_request:
   workflow_dispatch:
 

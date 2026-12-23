@@ -4,7 +4,6 @@
     <string name="tagline">जबरदस्ती वाली फोन कॉल से शांति से सुरक्षा</string>
     <string name="welcome_bullets">• तीन-चरण कॉल जोखिम जाँच — अधिकार/डर, अलगाव/जल्दबाज़ी, वित्तीय निकासी\n• आपकी ऑडियो इसी डिवाइस पर रहती है; कुछ अपलोड नहीं होता\n• केवल आपकी सहमति से, आपके चुने गार्जियन को वैकल्पिक अलर्ट\n• हिंदी, अंग्रेज़ी और हिंग्लिश बातचीत में काम करता है</string>
 
-    <string name="nav_demo">डेमो मोड (नकली)</string>
     <string name="nav_guardian">गार्जियन</string>
     <string name="nav_incidents">घटना इतिहास</string>
     <string name="nav_cooloff">शांत हों (15 मिनट)</string>
@@ -145,7 +144,6 @@
     <string name="model_status_intro_en">ईमानदार क्षमता रिपोर्ट: क्या काम करता है, क्या नहीं, और क्यों।</string>
     <string name="model_status_intro_hi">ईमानदार क्षमता रिपोर्ट: क्या काम करता है, क्या नहीं, और क्यों।</string>
     <string name="model_status_providers">प्रोवाइडर</string>
-    <string name="provider_demo">डेमो इंजन (टेक्स्ट इनपुट)</string>
     <string name="provider_system_asr">सिस्टम स्पीच पहचान</string>
     <string name="provider_raw_model">बंडल ऑफ़लाइन मॉडल</string>
     <string name="provider_detection_engine">जोखिम पहचान इंजन</string>
@@ -169,14 +167,4 @@
     <string name="settings_about_title">के बारे में</string>
     <string name="settings_about_body">कवच कॉल MVP — हिंदी, अंग्रेज़ी और हिंग्लिश के लिए ह्यूरिस्टिक, गैर-दंडात्मक चेतावनी-भाषा पहचान। बैंकिंग-सुरक्षा उत्पाद नहीं।</string>
 
-    <string name="demo_title">डेमो मोड</string>
-    <string name="demo_banner">नकली डेमो — कोई फ़ोन कॉल विश्लेषित नहीं हो रही। परिणाम असली इंजन से डेमो टेक्स्ट पर आते हैं।</string>
-    <string name="demo_scenarios_title">स्क्रिप्टेड परिदृश्य</string>
-    <string name="demo_playing">चल रहा है: %1$s …</string>
-    <string name="demo_free_text_title">आपका अपना टेक्स्ट</string>
-    <string name="demo_free_text_hint">कोई भी हिंदी, अंग्रेज़ी या हिंग्लिश संदेश डालें — असली इंजन इसे स्कोर करेगा।</string>
-    <string name="demo_free_text_label">संदेश टेक्स्ट</string>
-    <string name="demo_analyze">असली इंजन से जाँचें</string>
-    <string name="demo_result_title">इंजन परिणाम</string>
-    <string name="demo_reset">इंजन स्थिति रीसेट करें</string>
 </resources>
